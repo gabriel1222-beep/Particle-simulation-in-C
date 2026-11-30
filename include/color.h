@@ -10,7 +10,7 @@ typedef enum Color_t {
     COLOR_YELLOW,
     COLOR_CYAN,
     COLOR_MAGENTA,
-
+    RAND,
     N_OF_COLORS
 } Color_t;
 extern const uint8_t rgb_table[N_OF_COLORS][4];

@@ -1,4 +1,5 @@
 #include "../include/particle.h"
+#include "../include/particleArray.h"
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_error.h>
 #include <SDL2/SDL_render.h>
@@ -6,6 +7,7 @@
 #include <SDL2/SDL_video.h>
 #include <SDL_blendmode.h>
 #include <SDL_image.h>
+#include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
 void printErr(const char *str, const char *SDL_error) {
@@ -21,6 +23,10 @@ void render_destroy(){
    SDL_DestroyTexture(ball_texture);
 }
 int Render_init() {
+  if (SDL_Init(SDL_INIT_VIDEO) != 0) {
+  goto exitErrorSDL;
+}
+
   if (SDL_Init(SDL_INIT_EVENTS) != 0) {
     goto exitErrorSDL;
   }
@@ -52,14 +58,29 @@ void Render_clear(Color_t color) {
   SDL_RenderClear(render);
 }
 void Render_renderParticle(struct Particle *particle) {
-  SDL_SetTextureColorMod(ball_texture, rgb_table[particle->color][0],
-                         rgb_table[particle->color][1], rgb_table[particle->color][2]);
+    SDL_SetRenderDrawColor(render, rgb_table[particle->color][0],
+                         rgb_table[particle->color][1],
+                         rgb_table[particle->color][2], 255);
 
   SDL_Rect dst = {particle->x - particle->radius,
                   particle->y - particle->radius, particle->radius * 2,
                   particle->radius * 2};
 
-  SDL_RenderCopy(render, ball_texture, NULL, &dst);
+  SDL_RenderFillRect(render, &dst);
+}
+static _Bool insideScreen(const struct Particle* particle){
+  SDL_DisplayMode mode;
+  if(SDL_GetDesktopDisplayMode(0, &mode)!=0){
+    printErr("Failed to get window dimensions", SDL_GetError());
+    return -1;
+  }
+  return (particle->x <= mode.w && particle->x >= 0 && particle->y <= mode.h && particle->y >= 0);
+  
+}
+void Render_renderParticleArray(const ParticleArr* arr){
+  for(size_t i= 0;i<arr->size;i++){
+      Render_renderParticle(&arr->data[i]);
+  }
 }
 void Render_present(){
   SDL_RenderPresent(render);
