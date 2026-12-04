@@ -36,7 +36,8 @@ int Render_init() {
   if (!window) {
     goto exitErrorSDL;
   }
-  render = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
+  render = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
+
   if (!render) {
     goto exitErrorSDL;
   }
@@ -77,9 +78,13 @@ static _Bool insideScreen(const struct Particle* particle){
   return (particle->x <= mode.w && particle->x >= 0 && particle->y <= mode.h && particle->y >= 0);
   
 }
-void Render_renderParticleArray(const ParticleArr* arr){
+void Render_renderParticleArray(ParticleArr* arr){
   for(size_t i= 0;i<arr->size;i++){
+    if(insideScreen(&arr->data[i])){
       Render_renderParticle(&arr->data[i]);
+    }else{
+      ParticleArr_remove_unordered(arr, i, NULL);
+    }
   }
 }
 void Render_present(){

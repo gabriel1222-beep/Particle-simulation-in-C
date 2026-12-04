@@ -1,15 +1,18 @@
 #ifndef PARTICLE_H
 #define PARTICLE_H
+
 #include <stdint.h>
 #include "color.h"
-struct Particle{
-    int x,y;
-    int radius;
+
+struct Particle {
+    float x, y;          // <--- Must be float for smooth sub-pixel movement!
+    float radius;
     float mass;
     float speed[2];
-    float aceleration[2];
+    float acceleration[2];
     Color_t color;
-    
 };
-struct Particle Particle_new(const int x, const int y, const int radius,const int mass, const Color_t color) ;
+
+struct Particle Particle_new(const float x, const float y, const float radius, const float mass, const Color_t color);
+
 #endif

@@ -5,7 +5,7 @@ file(GLOB_RECURSE SRC_PATH CONFIGURE_DEPENDS
 )
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-set(CMAKE_CXX_FLAGS "-O0 -Wall -Wextra -Wpedantic -Wshadow  -Wconversion -Wdouble-promotion -Wformat=2 -Wundef -Werror -fsanitize=address -g")
+set(CMAKE_CXX_FLAGS "-O3 -Wall -Wextra -Wpedantic -Wshadow  -Wconversion -Wdouble-promotion -Wformat=2 -Wundef -Werror  -fsanitize=address -g")
 find_package(SDL2 CONFIG REQUIRED)
 find_package(SDL2_image CONFIG REQUIRED)
 add_executable(sdl2_app ${SRC_PATH})
