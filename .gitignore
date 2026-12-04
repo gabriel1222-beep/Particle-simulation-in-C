@@ -1,5 +1,6 @@
 .cache/
 build/
 *.o
+*.data
 --force
 -f
