@@ -44,8 +44,8 @@ Divisions_t *subdivideX() {
 }
 ParticlePtrArr ptrs;
 void getParticlesInsideSlice(const ParticleArr *arr, const int division_i_begin, const int division_i_end) {
-    ptrs = ParticlePtrArr_new();
-    ParticlePtrArr_reserve(&ptrs, 100);
+    ptrs = (ParticlePtrArr){0};
+    ParticlePtrArr_reserve(&ptrs,  100);
     for (size_t i = 0; i < arr->size; i++) {
         if (arr->data[i].x >= division_i_begin && arr->data[i].x <= division_i_end) {
             ParticlePtrArr_push(&ptrs, &arr->data[i]);
