@@ -3,7 +3,6 @@
 
 #include <stddef.h>
 #include <stdint.h>
-#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -29,7 +28,7 @@
     void Name##_free(Name *arr);
 
 /* Invoke once per declared vector type in one .c file. */
-#define DYNAMIC_ARRAY_IMPLEMENT(Name, Type,boundcheck)                                  \
+#define DYNAMIC_ARRAY_IMPLEMENT(Name, Type)                                  \
 \
     Name Name##_new(void) {                                                  \
         return (Name){0};                \
